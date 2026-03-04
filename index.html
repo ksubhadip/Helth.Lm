@@ -1,269 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AI Website Builder</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        /* Critical Mobile Fix */
-        body {
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthLm Footer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              500: '#3b82f6', /* আপনার ওয়েবসাইটের আসল কালার কোড এখানে বসাতে পারেন */
+              600: '#2563eb',
+            }
+          }
         }
-        .sidebar-scroll { max-height: calc(100dvh - 120px); }
-        #preview-frame { background: white; width: 100%; height: 100%; border: none; }
-        .dots-container span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-    </style>
+      }
+    }
+  </script>
 </head>
-<body class="bg-zinc-900 text-white font-sans">
+<body class="bg-slate-900 text-slate-400">
 
-    <div class="flex flex-1 overflow-hidden">
-        <aside class="w-64 bg-zinc-800 border-r border-zinc-700 flex flex-col hidden md:flex">
-            <div class="p-4">
-                <button onclick="createNewProject()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition">
-                    <i data-lucide="plus"></i> New Project
-                </button>
-            </div>
-            
-            <div id="project-list" class="flex-1 overflow-y-auto sidebar-scroll px-4 space-y-2 text-sm text-zinc-400">
-                </div>
-
-            <div class="p-4 border-t border-zinc-700">
-                <button onclick="toggleModal(true)" class="flex items-center gap-2 text-zinc-400 hover:text-white transition">
-                    <i data-lucide="settings"></i> Settings
-                </button>
-            </div>
-        </aside>
-
-        <main class="flex-1 flex flex-col min-w-0 bg-zinc-950">
-            <header class="h-14 border-b border-zinc-800 flex items-center justify-between px-4 bg-zinc-900">
-                <div class="flex items-center gap-2 dots-container">
-                    <span class="bg-red-500"></span>
-                    <span class="bg-yellow-500"></span>
-                    <span class="bg-green-500"></span>
-                </div>
-
-                <div class="flex bg-zinc-800 rounded-md p-1">
-                    <button id="btn-preview" onclick="setView('preview')" class="px-4 py-1 rounded bg-zinc-700 text-sm font-medium">Preview</button>
-                    <button id="btn-code" onclick="setView('code')" class="px-4 py-1 rounded text-sm font-medium">Code</button>
-                </div>
-
-                <button onclick="downloadCode()" class="p-2 hover:bg-zinc-800 rounded-full" title="Download index.html">
-                    <i data-lucide="download" class="w-5 h-5"></i>
-                </button>
-            </header>
-
-            <div class="flex-1 relative overflow-hidden">
-                <div id="view-preview" class="absolute inset-0">
-                    <iframe id="preview-frame"></iframe>
-                </div>
-                <div id="view-code" class="absolute inset-0 hidden bg-zinc-950 p-4 overflow-auto">
-                    <pre><code id="code-display" class="text-green-400 text-sm"></code></pre>
-                </div>
+  <div class="min-h-screen flex flex-col justify-end">
+    
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          
+          <div class="space-y-6 md:col-span-2">
             </div>
 
-            <footer class="p-4 bg-zinc-900 border-t border-zinc-800 flex-shrink-0">
-                <div class="max-w-4xl mx-auto flex gap-3">
-                    <textarea id="user-input" rows="1" placeholder="Describe the website you want..." class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
-                    <button id="send-btn" onclick="generateSite()" class="bg-blue-600 hover:bg-blue-700 p-3 rounded-xl flex-shrink-0 self-end transition">
-                        <i data-lucide="send-horizontal"></i>
-                    </button>
-                </div>
-            </footer>
-        </main>
-    </div>
+          <div class="space-y-6">
+            <h4 class="text-white font-bold text-sm uppercase tracking-widest">Links</h4>
+            <ul class="space-y-4 text-sm">
+              <li><a href="#" class="hover:text-brand-500 transition-colors">Specializations</a></li>
+              <li><a href="#" class="hover:text-brand-500 transition-colors">Health Articles</a></li>
+            </ul>
+          </div>
 
-    <div id="settings-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center hidden z-50 p-4">
-        <div class="bg-zinc-900 border border-zinc-700 p-6 rounded-2xl w-full max-w-md shadow-2xl">
-            <h2 class="text-xl font-bold mb-4">API Configuration</h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">API URL</label>
-                    <input id="setting-url" type="text" value="https://openrouter.ai/api/v1/chat/completions" class="w-full bg-zinc-800 border border-zinc-700 p-2 rounded text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">API Key</label>
-                    <input id="setting-key" type="password" placeholder="sk-or-..." class="w-full bg-zinc-800 border border-zinc-700 p-2 rounded text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Model ID</label>
-                    <input id="setting-model" type="text" value="deepseek/deepseek-r1:free" class="w-full bg-zinc-800 border border-zinc-700 p-2 rounded text-sm">
-                </div>
-            </div>
-            <div class="mt-6 flex justify-end gap-3">
-                <button onclick="toggleModal(false)" class="text-zinc-400 hover:text-white">Cancel</button>
-                <button onclick="saveSettings()" class="bg-blue-600 px-4 py-2 rounded font-bold">Save Changes</button>
-            </div>
+          <div class="space-y-6">
+            <h4 class="text-white font-bold text-sm uppercase tracking-widest">Support</h4>
+            <ul class="space-y-4 text-sm">
+              <li><a href="#" class="hover:text-brand-500 transition-colors">Contact Us</a></li>
+              <li><a href="#" class="hover:text-brand-500 transition-colors">FAQs</a></li>
+              <li><a href="#" class="hover:text-brand-500 transition-colors">Privacy Policy</a></li>
+            </ul>
+          </div>
         </div>
-    </div>
 
-    <script>
-        // System Logic
-        const SYSTEM_PROMPT = "You are a web developer. Output ONLY raw HTML code including Tailwind CSS. Do not include markdown code blocks or explanations.";
-        let history = [];
-        let currentCode = "<html><body class='flex items-center justify-center h-screen bg-zinc-100 text-zinc-400 font-sans'><div>Your website will appear here...</div></body></html>";
+        <div class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="text-xs font-light tracking-wider uppercase">© 2024 HealthLm Healthcare Network. All rights reserved.</p>
+          
+          <div class="flex gap-8">
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 
-        // Initialization
-        window.onload = () => {
-            lucide.createIcons();
-            loadFromStorage();
-            updatePreview();
-        };
+  </div>
 
-        function setView(view) {
-            const isPreview = view === 'preview';
-            document.getElementById('view-preview').classList.toggle('hidden', !isPreview);
-            document.getElementById('view-code').classList.toggle('hidden', isPreview);
-            document.getElementById('btn-preview').classList.toggle('bg-zinc-700', isPreview);
-            document.getElementById('btn-code').classList.toggle('bg-zinc-700', !isPreview);
-            if(!isPreview) document.getElementById('code-display').innerText = currentCode;
-        }
-
-        function toggleModal(show) {
-            document.getElementById('settings-modal').classList.toggle('hidden', !show);
-        }
-
-        function saveSettings() {
-            localStorage.setItem('ai_builder_settings', JSON.stringify({
-                url: document.getElementById('setting-url').value,
-                key: document.getElementById('setting-key').value,
-                model: document.getElementById('setting-model').value
-            }));
-            toggleModal(false);
-        }
-
-        function loadFromStorage() {
-            const saved = localStorage.getItem('ai_builder_settings');
-            if(saved) {
-                const data = JSON.parse(saved);
-                document.getElementById('setting-url').value = data.url;
-                document.getElementById('setting-key').value = data.key;
-                document.getElementById('setting-model').value = data.model;
-            }
-            const savedCode = localStorage.getItem('ai_builder_current_code');
-            if(savedCode) {
-                currentCode = savedCode;
-                updatePreview();
-            }
-        }
-
-        function updatePreview() {
-            const frame = document.getElementById('preview-frame');
-            frame.srcdoc = currentCode;
-            localStorage.setItem('ai_builder_current_code', currentCode);
-        }
-
-        async function generateSite() {
-            const input = document.getElementById('user-input');
-            const prompt = input.value.trim();
-            if(!prompt) return;
-
-            const settings = {
-                url: document.getElementById('setting-url').value,
-                key: document.getElementById('setting-key').value,
-                model: document.getElementById('setting-model').value
-            };
-
-            if(!settings.key) {
-                alert("Please enter an API Key in Settings.");
-                toggleModal(true);
-                return;
-            }
-
-            const sendBtn = document.getElementById('send-btn');
-            sendBtn.disabled = true;
-            sendBtn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i>';
-            lucide.createIcons();
-
-            try {
-                const response = await fetch(settings.url, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${settings.key}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        model: settings.model,
-                        messages: [
-                            { role: "system", content: SYSTEM_PROMPT },
-                            { role: "user", content: `Update the current code based on: ${prompt}. Current code: ${currentCode}` }
-                        ]
-                    })
-                });
-
-                // Anti-Crash JSON Logic
-                const text = await response.text();
-                if (!response.ok) {
-                    alert('API Error: ' + text);
-                    return;
-                }
-
-                const data = JSON.parse(text);
-                let rawCode = data.choices[0].message.content;
-                
-                // Clean markdown if AI ignores system prompt instructions
-                currentCode = rawCode.replace(/```html|```/g, "").trim();
-                
-                updatePreview();
-                input.value = "";
-                saveProject(prompt);
-
-            } catch (error) {
-                alert("Critical Error: " + error.message);
-            } finally {
-                sendBtn.disabled = false;
-                sendBtn.innerHTML = '<i data-lucide="send-horizontal"></i>';
-                lucide.createIcons();
-            }
-        }
-
-        function saveProject(name) {
-            let projects = JSON.parse(localStorage.getItem('ai_builder_projects') || '[]');
-            projects.unshift({ name: name.substring(0, 25), code: currentCode, date: new Date().toLocaleTimeString() });
-            localStorage.setItem('ai_builder_projects', JSON.stringify(projects.slice(0, 15)));
-            renderProjects();
-        }
-
-        function renderProjects() {
-            const list = document.getElementById('project-list');
-            const projects = JSON.parse(localStorage.getItem('ai_builder_projects') || '[]');
-            list.innerHTML = projects.map((p, i) => `
-                <div onclick="loadProject(${i})" class="p-2 bg-zinc-800/50 border border-zinc-700 rounded cursor-pointer hover:bg-zinc-700 transition">
-                    <div class="truncate text-white">${p.name}</div>
-                    <div class="text-[10px] text-zinc-500">${p.date}</div>
-                </div>
-            `).join('');
-        }
-
-        function loadProject(index) {
-            const projects = JSON.parse(localStorage.getItem('ai_builder_projects') || '[]');
-            currentCode = projects[index].code;
-            updatePreview();
-        }
-
-        function createNewProject() {
-            if(confirm("Start a new project? This clears current session.")) {
-                currentCode = "<html><body class='flex items-center justify-center h-screen bg-zinc-100 font-sans'><div>New Project Ready...</div></body></html>";
-                updatePreview();
-                document.getElementById('user-input').value = "";
-            }
-        }
-
-        function downloadCode() {
-            const blob = new Blob([currentCode], { type: 'text/html' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            a.click();
-        }
-
-        renderProjects();
-    </script>
 </body>
 </html>
+
