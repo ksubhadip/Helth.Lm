@@ -1,71 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HealthLm Footer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              500: '#3b82f6', /* আপনার ওয়েবসাইটের আসল কালার কোড এখানে বসাতে পারেন */
-              600: '#2563eb',
-            }
-          }
-        }
-      }
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthLm Healthcare Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .brand-gradient { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+        .hover-card:hover { border-color: #3b82f6; transform: translateY(-5px); transition: all 0.3s ease; }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-400">
+<body>
 
-  <div class="min-h-screen flex flex-col justify-end">
-    
-    <footer class="bg-slate-900 text-slate-400 py-12 px-6">
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          
-          <div class="space-y-6 md:col-span-2">
+    <nav class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 brand-gradient rounded-xl flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">H</div>
+                <span class="text-2xl font-bold tracking-tight text-white">Health<span class="text-blue-500">Lm</span></span>
             </div>
-
-          <div class="space-y-6">
-            <h4 class="text-white font-bold text-sm uppercase tracking-widest">Links</h4>
-            <ul class="space-y-4 text-sm">
-              <li><a href="#" class="hover:text-brand-500 transition-colors">Specializations</a></li>
-              <li><a href="#" class="hover:text-brand-500 transition-colors">Health Articles</a></li>
-            </ul>
-          </div>
-
-          <div class="space-y-6">
-            <h4 class="text-white font-bold text-sm uppercase tracking-widest">Support</h4>
-            <ul class="space-y-4 text-sm">
-              <li><a href="#" class="hover:text-brand-500 transition-colors">Contact Us</a></li>
-              <li><a href="#" class="hover:text-brand-500 transition-colors">FAQs</a></li>
-              <li><a href="#" class="hover:text-brand-500 transition-colors">Privacy Policy</a></li>
-            </ul>
-          </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+                <a href="#specializations" class="hover:text-blue-500 transition">Specializations</a>
+                <a href="#" class="hover:text-blue-500 transition">Doctors</a>
+                <a href="#" class="hover:text-blue-500 transition">Services</a>
+            </div>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-semibold transition-all shadow-lg shadow-blue-600/30">
+                Login
+            </button>
         </div>
+    </nav>
 
-        <div class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p class="text-xs font-light tracking-wider uppercase">© 2024 HealthLm Healthcare Network. All rights reserved.</p>
-          
-          <div class="flex gap-8">
-            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            </div>
-          </div>
+    <section class="py-20 px-6 text-center max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+            Your Health, <br><span class="text-transparent bg-clip-text brand-gradient">Our Priority.</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl mb-10">
+            Access world-class healthcare network. Secure your appointments and manage health records easily with HealthLm.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button class="bg-blue-600 px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition">Book Appointment</button>
+            <button class="bg-slate-800 px-8 py-3 rounded-xl font-bold border border-slate-700 hover:bg-slate-700 transition">Learn More</button>
         </div>
-      </div>
+    </section>
+
+    <section id="specializations" class="py-20 bg-slate-900/50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-white mb-10 border-l-4 border-blue-600 pl-4">Specializations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Cardiology</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Neurology</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Orthopedics</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Pediatrics</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Dermatology</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Oncology</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">Psychiatry</div>
+                <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center hover-card cursor-pointer">ENT</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 pt-20 pb-10 px-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 brand-gradient rounded-lg flex items-center justify-center font-bold text-white">H</div>
+                        <span class="text-xl font-bold text-white">HealthLm</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Connecting patients with the best healthcare professionals worldwide. Quality care at your fingertips.</p>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-widest">Resources</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a href="#specializations" class="hover:text-blue-500 transition-colors">Specializations</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Health Articles</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-widest">Support</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs font-light tracking-wider uppercase text-slate-500">© 2024 HealthLm Healthcare Network. All rights reserved.</p>
+                <div class="flex gap-8">
+                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer text-white">🔍</div>
+                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer text-white">👤</div>
+                </div>
+            </div>
+        </div>
     </footer>
-
-  </div>
 
 </body>
 </html>
-
